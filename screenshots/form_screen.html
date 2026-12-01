@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Screen - Polished Design</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      background: #F9FAFB;
+      border-radius: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-frame::before {
+      content: '';
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 134px; height: 5px; background: #d1d1d6; border-radius: 2.5px; z-index: 10;
+    }
+    .status-bar {
+      height: 44px;
+      display: flex; justify-content: space-between; padding: 0 20px; align-items: center;
+      font-size: 13px; font-weight: 600; color: #000;
+    }
+    .header-section {
+      height: 220px;
+      background: linear-gradient(135deg, rgba(0,150,136,0.12) 0%, rgba(0,150,136,0.04) 60%, transparent 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+    }
+    .blob-1 { width: 200px; height: 200px; background: rgba(0,150,136,0.15); top: -60px; right: -40px; }
+    .blob-2 { width: 240px; height: 240px; background: rgba(255,179,0,0.1); bottom: -80px; left: -60px; }
+    .header-content {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; padding: 0 32px;
+    }
+    .icon-badge {
+      width: 72px; height: 72px; margin: 0 auto 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #009688, #26A69A);
+      box-shadow: 0 8px 24px rgba(0,150,136,0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-badge svg { width: 36px; height: 36px; color: white; }
+    .header-title {
+      font-size: 26px; font-weight: 800; color: #1B1F23; letter-spacing: -0.4px; margin-bottom: 8px;
+    }
+    .header-subtitle {
+      font-size: 14px; color: #6B7280; line-height: 1.5;
+    }
+    .form-section { padding: 8px 20px 100px; }
+    .field-group { margin-bottom: 16px; }
+    .field-label {
+      font-size: 14px; font-weight: 600; color: #374151; margin-bottom: 8px; display: block;
+    }
+    .input-wrapper {
+      position: relative;
+    }
+    .text-field {
+      width: 100%; height: 54px;
+      border: 1.5px solid #E5E7EB; border-radius: 14px;
+      padding: 0 18px 0 54px; font-size: 16px; color: #1B1F23;
+      background: white; transition: all 0.2s ease;
+      font-weight: 500;
+    }
+    .text-field:focus {
+      outline: none; border-color: #009688; border-width: 2px;
+      box-shadow: 0 0 0 3px rgba(0,150,136,0.15);
+    }
+    .text-field::placeholder { color: #9CA3AF; }
+    .input-icon {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; color: #9CA3AF; pointer-events: none;
+    }
+    .text-field:focus + .input-icon { color: #009688; }
+    .submit-btn {
+      width: 100%; height: 54px; margin-top: 12px;
+      border: none; border-radius: 14px;
+      background: linear-gradient(90deg, #009688, #26A69A);
+      color: white; font-size: 16px; font-weight: 700; letter-spacing: 0.2px;
+      box-shadow: 0 6px 16px rgba(0,150,136,0.35);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer;
+    }
+    .submit-btn:active { transform: scale(0.98); }
+    .legal-note {
+      margin-top: 16px; font-size: 12px; color: #9CA3AF; text-align: center; line-height: 1.5;
+    }
+    .legal-note a { color: #009688; font-weight: 600; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>🔋 100%</span>
+    </div>
+
+    <div class="header-section">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="header-content">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="19" y1="8" x2="19" y2="14"></line>
+          </svg>
+        </div>
+        <h1 class="header-title">Create your account</h1>
+        <p class="header-subtitle">Enter your details to get started.<br>Takes less than a minute.</p>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="field-group">
+        <label class="field-label">Full Name</label>
+        <div class="input-wrapper">
+          <input type="text" class="text-field" placeholder="Alex Morgan" spellcheck="false">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Email Address</label>
+        <div class="input-wrapper">
+          <input type="email" class="text-field" placeholder="alex@domain.com">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <button class="submit-btn">
+        Continue
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <p class="legal-note">
+        By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

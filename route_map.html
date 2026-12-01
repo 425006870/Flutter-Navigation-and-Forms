@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 15 - Route Map</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fafafa;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #1a1a1a;
+      margin-bottom: 32px;
+    }
+    .mermaid {
+      text-align: center;
+    }
+    .legend {
+      margin-top: 32px;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+    }
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Week 15: Flutter Navigation & Forms - Route Map</h1>
+
+    <div class="mermaid">
+      flowchart LR
+        subgraph "Screen 1: Form Screen"
+          direction TB
+          A[/]:::route
+          A1[FormScreen]:::screen
+          A2[GlobalKey<FormState>]:::detail
+          A3[TextFormField: Full Name]:::detail
+          A4[TextFormField: Email]:::detail
+          A5[Submit Button]:::detail
+        end
+
+        subgraph "Navigation"
+          B[Navigator.pushNamed<br/>'/confirmation']:::nav
+        end
+
+        subgraph "Screen 2: Confirmation Screen"
+          direction TB
+          C[/confirmation]:::route
+          C1[ConfirmationScreen]:::screen
+          C2[Display: Name & Email]:::detail
+          C3[Back Button]:::detail
+        end
+
+        subgraph "Return Navigation"
+          D[Navigator.pop(context)]:::nav
+        end
+
+        A1 --> A2
+        A1 --> A3
+        A1 --> A4
+        A1 --> A5
+        A5 -.->|validate() ✓| B
+        B --> C1
+        C1 --> C2
+        C1 --> C3
+        C3 -.->|pop| D
+        D --> A1
+
+        classDef route fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1;
+        classDef screen fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+        classDef detail fill:#fff3e0,stroke:#ef6c00,stroke-width:1px,color:#e65100;
+        classDef nav fill:#fce4ec,stroke:#c2185b,stroke-width:2px,stroke-dasharray: 5 5,color:#880e4f;
+    </div>
+
+    <div class="legend">
+      <strong>Legend:</strong>
+      <div class="legend-item">
+        <div class="legend-color" style="background: #e3f2fd; border: 2px solid #1565c0;"></div>
+        <span>Route Path (named routes)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: #e8f5e9; border: 2px solid #2e7d32;"></div>
+        <span>Screen Widget</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: #fff3e0; border: 2px solid #ef6c00;"></div>
+        <span>Key Components</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: #fce4ec; border: 2px dashed #c2185b;"></div>
+        <span>Navigation Actions</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; padding: 20px; background: #f5f5f5; border-radius: 8px;">
+      <h3 style="margin-top: 0;">Route Configuration in MaterialApp</h3>
+      <pre style="background: #263238; color: #aed581; padding: 16px; border-radius: 8px; overflow-x: auto;"><code>MaterialApp(
+  initialRoute: '/',
+  routes: {
+    '/': (context) => const FormScreen(),
+    '/confirmation': (context) => const ConfirmationScreen(),
+  },
+)</code></pre>
+    </div>
+
+    <div style="margin-top: 24px; padding: 20px; background: #f5f5f5; border-radius: 8px;">
+      <h3 style="margin-top: 0;">Data Flow</h3>
+      <ol>
+        <li>User enters <strong>Full Name</strong> and <strong>Email</strong> in FormScreen</li>
+        <li>On Submit: <code>_formKey.currentState!.validate()</code> runs validators</li>
+        <li>If valid: <code>Navigator.pushNamed(context, '/confirmation', arguments: formData)</code></li>
+        <li>ConfirmationScreen reads arguments via <code>ModalRoute.of(context)!.settings.arguments</code></li>
+        <li>User taps Back: <code>Navigator.pop(context)</code> returns to FormScreen</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
+  </script>
+</body>
+</html>
